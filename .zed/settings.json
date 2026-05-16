@@ -1,0 +1,27 @@
+{
+  "lsp": {
+    "jdtls": {
+      "initialization_options": {
+        "settings": {
+          "java": {
+            "autobuild": {
+              "enabled": false,
+            },
+            "import": {
+              "maven": {
+                "enabled": true,
+              },
+            },
+            "project": {
+              "sourcePaths": [
+                "src/main/java",
+                "target/generated-sources/protobuf/java",
+                "target/generated-sources/protobuf/grpc-java/java",
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
+}
