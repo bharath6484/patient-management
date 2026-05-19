@@ -1,15 +1,17 @@
 
 
 ### Get request to get all patients
-GET http://localhost:4000/patients
+GET http://localhost:4004/api/patients
+authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc3OTAyMDA3NiwiZXhwIjoxNzc5MDIwNjc2fQ.U2dJF81OUs_LgYbhsfcCc-VepG2Fk2WqWgwkkgdgt8k
 
 ### Post
 POST http://localhost:4004/api/patients
+authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc3OTAyMDA3NiwiZXhwIjoxNzc5MDIwNjc2fQ.U2dJF81OUs_LgYbhsfcCc-VepG2Fk2WqWgwkkgdgt8k
 Content-type: application/json
 
 {
     "name": "John Deo",
-    "email": "test@test4.com",
+    "email": "test@test5.com",
     "address": "123 main street",
     "dateOfBirth": "1995-09-09",
     "registeredDate": "2024-11-28"

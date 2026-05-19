@@ -1,0 +1,13 @@
+### Login Request
+POST http://localhost:4004/auth/login
+content-type: application/json
+
+{
+    "email": "testuser@test.com",
+    "password": "password123"
+}
+
+
+### Validate Request
+GET http://localhost:4004/auth/validate
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc3OTAyMDA3NiwiZXhwIjoxNzc5MDIwNjc2fQ.U2dJF81OUs_LgYbhsfcCc-VepG2Fk2WqWgwkkgdgt8k

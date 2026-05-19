@@ -1,4 +1,18 @@
 services:
+  auth-service:
+    build: auth-service
+    networks:
+      - isolated
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://auth-service-db:5432/db
+      SPRING_DATASOURCE_USERNAME: admin_user
+      SPRING_DATASOURCE_PASSWORD: password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      JWT_SECRET: qh7EPlVshtlFPE6P0Q1Unyg0CGz08WtKoruNUfgxycg
+
   api-gateway:
     build: api-gateway
     ports:
@@ -6,6 +20,8 @@ services:
     networks:
       - isolated
       - public
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:4005
   patient-service:
     build: patient-service
     environment:
@@ -49,6 +65,24 @@ services:
       retries: 5
       start_period: 10s
 
+  auth-service-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: "admin_user"
+      POSTGRES_PASSWORD: "password"
+      POSTGRES_DB: "db"
+    volumes:
+      - auth-service-db:/var/lib/postgresql/data
+    networks:
+      - isolated
+    healthcheck:
+      # ← Added
+      test: ["CMD-SHELL", "pg_isready -U admin_user -d db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   kafka:
     image: apache/kafka:latest
     container_name: kafka
@@ -81,7 +115,7 @@ services:
 
 volumes:
   patient-service-db:
-
+  auth-service-db:
 networks:
   isolated:
     internal: true
